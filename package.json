@@ -1,0 +1,44 @@
+{
+  "name": "@itzfaisal/opencode-token-pass-usage",
+  "version": "0.1.0",
+  "description": "OpenCode TUI plugin that shows Vercel Token Pass usage (5-hour window and monthly allowance) in the prompt footer",
+  "type": "module",
+  "license": "MIT",
+  "author": "Faisal Alkheraiji",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iTzFaisal/opencode-token-pass-usage.git"
+  },
+  "homepage": "https://github.com/iTzFaisal/opencode-token-pass-usage#readme",
+  "bugs": "https://github.com/iTzFaisal/opencode-token-pass-usage/issues",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "vercel",
+    "ai-gateway",
+    "token-pass",
+    "usage",
+    "tui"
+  ],
+  "exports": {
+    "./tui": "./src/tui.tsx"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@opentui/core": "^0.9.13",
+    "@opentui/solid": "^0.9.13",
+    "solid-js": "^1.9.20"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "^2.4.5",
+    "@opencode/theme": "^2.4.5",
+    "typescript": "^5.9.3"
+  }
+}
