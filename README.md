@@ -3,12 +3,14 @@
 An [OpenCode](https://opencode.ai) V2 TUI plugin that shows your Vercel Token Pass usage in the prompt footer:
 
 ```
-… 42.1K (21%)  $0.00  ctrl+x p commands  5h 37% (2h14m) mo 12% (30d22h)
+… 42.1K (21%)  ctrl+x p commands  5h 37% (2h14m) mo 12% (30d22h)
 ```
 
 - **5h**: utilization of the fixed 5-hour window, with the time until it resets. On Token Pass ($5 per month) each window allows up to 20% of your monthly allowance. If the remaining monthly credit is lower than what is left in the window, the 5h indicator is capped by the monthly credit and counts down to the monthly reset instead.
 
 - **mo**: utilization of the monthly Token Pass allowance, with the time until it resets. Token Pass has a **monthly** allowance, not a weekly window, so the second indicator is `mo` rather than `wk`.
+
+- **No dollar amounts**: Token Pass is a subscription, so while a matching provider is selected the session cost and the subagent `sub` cost are hidden. The rest of OpenCode's footer is unchanged. OpenCode uses the same number elsewhere, so the cost in the session sidebar and next to subagents is hidden too. The amounts return when you select another provider. Set `hideCost` to `false` to always show them.
 
 - The text is muted normally, turns to the warning colour at 70% or more, and to the error colour at 90% or more.
 
@@ -49,7 +51,7 @@ To set options, use the object form:
   "plugins": [
     {
       "package": "@itzfaisal/opencode-token-pass-usage",
-      "options": { "intervalSeconds": 180, "showReset": true, "providers": ["vercel"] }
+      "options": { "intervalSeconds": 180, "showReset": true, "hideCost": true, "providers": ["vercel"] }
     }
   ]
 }
@@ -72,7 +74,7 @@ git clone https://github.com/iTzFaisal/opencode-token-pass-usage.git
   "plugins": [
     {
       "package": "/absolute/path/to/opencode-token-pass-usage",
-      "options": { "intervalSeconds": 180, "showReset": true, "providers": ["vercel"] }
+      "options": { "intervalSeconds": 180, "showReset": true, "hideCost": true, "providers": ["vercel"] }
     }
   ]
 }
@@ -90,6 +92,7 @@ Remove the entry from `plugins` in `cli.json`.
 | --- | --- | --- |
 | `intervalSeconds` | `180` | How often usage is refreshed while active. The minimum is 60\. |
 | `showReset` | `true` | Show the time until each window resets. |
+| `hideCost` | `true` | Hide OpenCode's dollar amounts while a matching provider is selected. |
 | `providers` | `["vercel"]` | The provider IDs that make the footer visible. |
 
 ## Refreshing

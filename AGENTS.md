@@ -5,7 +5,7 @@ OpenCode V2 (2.4.x) **TUI plugin** that shows Vercel Token Pass usage (5-hour wi
 ## How it runs
 - There's no build step; the raw `.tsx` is what gets published. OpenCode loads `src/tui.tsx` directly through the `"./tui"` export in `package.json`, and it provides `@opencode/plugin/tui`, `solid-js` and `@opentui/*` at runtime. The local `node_modules` is only for type-checking.
 - Published to npm as `@itzfaisal/opencode-token-pass-usage`. The user's `~/.config/opencode/cli.json` (not `opencode.json`) has one `plugins` entry whose `package` is either this folder's absolute path (local testing; edits reload automatically) or the npm name (edits have no effect until published). Check which before testing. OpenCode caches npm plugins under `~/.cache/opencode/npm/`.
-- Options set in that entry: `intervalSeconds` (minimum 60), `showReset`, `providers` (default `["vercel"]`). If you rename an option, update that entry and the README.
+- Options set in that entry: `intervalSeconds` (minimum 60), `showReset`, `hideCost` (default `true`), `providers` (default `["vercel"]`). If you rename an option, update that entry and the README.
 - `cli.json` changes reload plugins automatically; otherwise use `/reload`. Look for load errors in `~/.local/share/opencode/log/opencode.log` (the `role=cli` lines, "plugin reconciliation completed ... plugins=N").
 
 ## Release
@@ -28,3 +28,4 @@ OpenCode V2 (2.4.x) **TUI plugin** that shows Vercel Token Pass usage (5-hour wi
 - Refresh coordination lives in `~/.cache/opencode-token-pass-usage/usage.json` (never the token): at most one request per minute across all OpenCode windows, and exponential backoff after 429 (5 to 30 minutes). Don't bypass these. Manual `/usage` also honours them.
 - Testing with `curl` against `/v1/credits` uses the same credential, not the shared cache/limit; don't do it in hot loops. Read the key from the credential store without echoing it.
 - Footer placement is deliberate: `append: "prompt.footer"` keeps the text at the right edge, so it doesn't shift when the built-in shell or background counts appear.
+- `hideCost` wraps the host's shared `context.data.session.cost()` so it returns 0 while `isActive()`; the built-in footer then omits both dollar amounts. Don't replace the `prompt.footer` slot to hide them: that also removes the spinner, interrupt hint, counts, shortcut hints and other plugins' items. The claude, codex and token-pass usage plugins all wrap the same function, so cleanup must switch the wrapper off as well as unwrap it.
