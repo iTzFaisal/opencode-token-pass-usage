@@ -1,6 +1,6 @@
 {
   "name": "@itzfaisal/opencode-token-pass-usage",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "OpenCode TUI plugin that shows Vercel Token Pass usage (5-hour window and monthly allowance) in the prompt footer",
   "type": "module",
   "license": "MIT",
