@@ -103,11 +103,11 @@ The plugin is conservative so it never gets in the way of your requests:
 
 - **When it refreshes:** when a matching provider's model is selected and the shared result is older than `intervalSeconds`, every `intervalSeconds` while it stays selected, after each completed session run if the result is more than a minute old, and when the Vercel credential changes.
 
-- **At most one request per minute**, across all windows. That includes `/usage`.
+- **At most one request per minute**, across all windows. That includes `/token-pass-usage`.
 
 - **Backs off after a 429\.** It waits 5 minutes, then doubles the wait after each further 429, up to 30 minutes. A successful request resets this. The last numbers stay visible, marked `(stale)`.
 
-- **`/usage`** (also in the command palette as "Refresh Token Pass usage") refreshes if allowed and shows a toast with the current numbers, or with how long until it may retry.
+- **`/token-pass-usage`** (also in the command palette as "Refresh Token Pass usage") refreshes if allowed and shows a toast with the current numbers, or with how long until it may retry.
 
 ## How it works
 
